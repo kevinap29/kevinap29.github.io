@@ -170,5 +170,9 @@
 	"project_diskonin_desc": "A cross-platform curated deal discovery and smart shopping utility platform (Web & Android) built with .NET 10 Blazor, MAUI Blazor Hybrid, SQLite WAL, and a Python ingestion engine.",
 	"journal_diskonin_title": "Launching Diskonin: Cross-Platform Deal Discovery with .NET 10 & MAUI Blazor Hybrid",
 	"project_sveltestart_ai_desc": "A commercial SvelteKit & Svelte 5 Runes AI SaaS boilerplate featuring multi-provider AI streaming (OpenAI, Anthropic, OpenRouter), Better Auth, PostgreSQL + Drizzle ORM, and Polar.sh billing.",
-	"journal_sveltestart_ai_title": "Launching SveltStart AI: Production Svelte 5 Runes AI SaaS Boilerplate"
+	"journal_sveltestart_ai_title": "Launching SveltStart AI: Production Svelte 5 Runes AI SaaS Boilerplate",
+	"project_sievra_desc": "Open-source Windows desktop app for browsing local folders and syncing files across Google Drive, SMB NAS, and USB drives. Built with .NET 10 MAUI Blazor Hybrid, an isolated rclone rcd sidecar, automatic .gitignore filtering, and Windows DPAPI encryption.",
+	"journal_sievra_title": "Shipping Sievra v1.0: A Windows Sync Manager Built on .NET 10, rclone Sidecar, and .gitignore Filters",
+	"journal_haspra_title": "Building Haspra: A Cross-OS Local Workspace MCP Daemon with Dual-Port Isolation and 5 Security Gates",
+	"journal_director_agents_title": "Wiring a Multi-Agent 3D Video Pipeline with Svelte 5, Threlte v8, Whisper, and FFmpeg"
 }

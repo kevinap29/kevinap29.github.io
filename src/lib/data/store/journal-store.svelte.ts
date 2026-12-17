@@ -192,6 +192,30 @@ const initialJournals: JournalData[] = [
 		type: 'Launch',
 		repo: 'diskonin',
 		tags: ['.NET 10', 'MAUI Blazor', 'SQLite', 'Python']
+	},
+	{
+		slug: 'launch-sievra',
+		titleKey: 'journal_sievra_title',
+		date: new Date(2026, 11, 14, 0, 0, 0),
+		type: 'Launch',
+		repo: 'kevinap29/sievra',
+		tags: ['.NET 10', 'MAUI Blazor', 'rclone', 'Open Source']
+	},
+	{
+		slug: 'director-custom-agent-antigravity',
+		titleKey: 'journal_director_agents_title',
+		date: new Date(2026, 11, 15, 0, 0, 0),
+		type: 'Case Study',
+		repo: 'director-custom-agent-antigravity',
+		tags: ['AI Agents', 'Svelte 5', 'Threlte', 'FFmpeg', 'Python']
+	},
+	{
+		slug: 'haspra',
+		titleKey: 'journal_haspra_title',
+		date: new Date(2026, 11, 17, 0, 0, 0),
+		type: 'Case Study',
+		repo: 'haspra',
+		tags: ['.NET 10', 'MCP', 'OAuth 2.1', 'Security', 'Cross-OS']
 	}
 ];
 

@@ -24,7 +24,7 @@ const initialProjects: ProjectData[] = [
 	},
 	{
 		url: `#`,
-		image: `/img/general-project.png`,
+		image: `/img/erp-ciptapapan.png`,
 		name: `Sistem ERP PT. Ciptapapan Dinamika`,
 		descKey: 'project_erp_desc',
 		dateCreated: new Date(2022, 10, 10, 0, 0, 0),
@@ -44,7 +44,7 @@ const initialProjects: ProjectData[] = [
 	},
 	{
 		url: `#`,
-		image: `/img/general-project.png`,
+		image: `/img/microservices-ciptapapan.png`,
 		name: `Microservices PT. Ciptapapan Dinamika`,
 		descKey: 'project_microservices_desc',
 		dateCreated: new Date(2022, 10, 10, 0, 0, 0),
@@ -54,7 +54,7 @@ const initialProjects: ProjectData[] = [
 	},
 	{
 		url: `#`,
-		image: `/img/general-project.png`,
+		image: `/img/hangfire-ciptapapan.png`,
 		name: `Hangfire (Cron Jobs) PT. Ciptapapan Dinamika`,
 		descKey: 'project_hangfire_desc',
 		dateCreated: new Date(2022, 10, 10, 0, 0, 0),
@@ -170,6 +170,16 @@ const initialProjects: ProjectData[] = [
 		dateFinished: 'Sekarang',
 		type: 'public',
 		tags: ['SvelteKit', 'Svelte 5', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Drizzle ORM', 'AI']
+	},
+	{
+		url: `https://github.com/kevinap29/sievra`,
+		image: `/img/sievra.png`,
+		name: `Sievra`,
+		descKey: 'project_sievra_desc',
+		dateCreated: new Date(2026, 11, 11, 0, 0, 0),
+		dateFinished: 'Sekarang',
+		type: 'public',
+		tags: ['.NET 10', 'C#', 'MAUI Hybrid Blazor', 'rclone', 'Windows', 'Velopack']
 	}
 ];
 
