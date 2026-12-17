@@ -16,3 +16,5 @@ vite.config.ts.timestamp-*
 !.vscode/settings.json
 test-results/
 playwright-report/
+graphify-out/
+.gemini/plans/
