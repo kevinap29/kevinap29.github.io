@@ -212,10 +212,10 @@ const initialJournals: JournalData[] = [
 	{
 		slug: 'haspra',
 		titleKey: 'journal_haspra_title',
-		date: new Date(2026, 11, 17, 0, 0, 0),
-		type: 'Case Study',
-		repo: 'haspra',
-		tags: ['.NET 10', 'MCP', 'OAuth 2.1', 'Security', 'Cross-OS']
+		date: new Date(2026, 11, 19, 0, 0, 0),
+		type: 'Launch',
+		repo: 'kevinap29/haspra',
+		tags: ['.NET 10', 'MCP', 'OAuth 2.1', 'Security', 'Open Source']
 	}
 ];
 

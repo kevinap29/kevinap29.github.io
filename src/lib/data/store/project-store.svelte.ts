@@ -180,6 +180,16 @@ const initialProjects: ProjectData[] = [
 		dateFinished: 'Sekarang',
 		type: 'public',
 		tags: ['.NET 10', 'C#', 'MAUI Hybrid Blazor', 'rclone', 'Windows', 'Velopack']
+	},
+	{
+		url: `https://kevinap29.github.io/haspra/`,
+		image: `/img/haspra.png`,
+		name: `Haspra`,
+		descKey: 'project_haspra_desc',
+		dateCreated: new Date(2026, 11, 17, 0, 0, 0),
+		dateFinished: 'Sekarang',
+		type: 'public',
+		tags: ['.NET 10', 'C#', 'MCP', 'OAuth 2.1', 'SQLite', 'SvelteKit']
 	}
 ];
 
@@ -196,9 +206,9 @@ export const projectsData = {
 };
 
 const featuredProjectSlugs = [
-	'diskonin',
+	'haspra',
 	'sveltestart-ai',
-	'portfolio-nurul-fitri',
+	'sievra',
 	'mainapidev',
 	'top-hashtags-app',
 	'web-portofolio'

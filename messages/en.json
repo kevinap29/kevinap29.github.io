@@ -173,6 +173,7 @@
 	"journal_sveltestart_ai_title": "Launching SveltStart AI: Production Svelte 5 Runes AI SaaS Boilerplate",
 	"project_sievra_desc": "Open-source Windows desktop app for browsing local folders and syncing files across Google Drive, SMB NAS, and USB drives. Built with .NET 10 MAUI Blazor Hybrid, an isolated rclone rcd sidecar, automatic .gitignore filtering, and Windows DPAPI encryption.",
 	"journal_sievra_title": "Shipping Sievra v1.0: A Windows Sync Manager Built on .NET 10, rclone Sidecar, and .gitignore Filters",
-	"journal_haspra_title": "Building Haspra: A Cross-OS Local Workspace MCP Daemon with Dual-Port Isolation and 5 Security Gates",
+	"project_haspra_desc": "Open-source cross-OS local MCP daemon built with .NET 10 that bridges cloud AI clients (Gemini Web via Remote MCP + OAuth 2.1) and local CLIs/IDEs to allowlisted workspaces using dual-port Kestrel isolation, 5 fail-closed security gates, an embedded Admin UI, and SQLite WAL audit logs.",
+	"journal_haspra_title": "Shipping Haspra v1.0: An Open-Source Cross-OS Local MCP Daemon with Dual-Port Isolation and 5 Security Gates",
 	"journal_director_agents_title": "Wiring a Multi-Agent 3D Video Pipeline with Svelte 5, Threlte v8, Whisper, and FFmpeg"
 }
