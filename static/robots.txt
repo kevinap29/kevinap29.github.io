@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kevinap29.github.io/sitemap.xml
+Sitemap: https://kevinap29.github.io/haspra/sitemap.xml

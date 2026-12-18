@@ -173,6 +173,7 @@
 	"journal_sveltestart_ai_title": "Meluncurkan SveltStart AI: Boilerplate AI SaaS Produksi Berbasis Svelte 5 Runes",
 	"project_sievra_desc": "Aplikasi desktop Windows open-source untuk menjelajah folder lokal dan menyinkronkan file ke Google Drive, NAS SMB, dan USB. Menggunakan .NET 10 MAUI Blazor Hybrid, sidecar rclone rcd terisolasi, deteksi .gitignore otomatis, dan enkripsi Windows DPAPI.",
 	"journal_sievra_title": "Merilis Sievra v1.0: Sync Manager Windows dengan .NET 10, rclone Sidecar, dan Filter .gitignore",
-	"journal_haspra_title": "Membangun Haspra: Daemon MCP Lintas OS dengan Isolasi Dual-Port dan 5 Gerbang Keamanan",
+	"project_haspra_desc": "Daemon MCP lokal lintas OS open-source berbasis .NET 10 yang menghubungkan klien AI cloud (Gemini Web lewat Remote MCP + OAuth 2.1) maupun CLI/IDE lokal ke workspace yang diizinkan dengan isolasi dual-port Kestrel, 5 gerbang keamanan fail-closed, Admin UI tertanam, dan log audit SQLite WAL.",
+	"journal_haspra_title": "Merilis Haspra v1.0: Daemon MCP Lintas OS Open-Source dengan Isolasi Dual-Port dan 5 Gerbang Keamanan",
 	"journal_director_agents_title": "Merakit Pipeline Multi-Agent Video 3D dengan Svelte 5, Threlte v8, Whisper, dan FFmpeg"
 }
