@@ -100,7 +100,7 @@ const initialProjects: ProjectData[] = [
 		dateCreated: new Date(2025, 9, 18, 0, 0, 0),
 		dateFinished: 'Sekarang',
 		type: 'public',
-		tags: ['MAUI Hybrid Blazor', 'MudBlazor', 'Android'],
+		tags: ['MAUI Blazor Hybrid', 'MudBlazor', 'Android'],
 		gallery: ['/img/tophashtags-app.png', '/img/tophashtags-rapidapi.png']
 	},
 	{
@@ -151,16 +151,6 @@ const initialProjects: ProjectData[] = [
 		tags: ['AI Agents', 'SDLC', 'Antigravity', 'PowerShell', 'Bash', '.NET Core', 'SvelteKit']
 	},
 	{
-		url: `https://diskonin.mainapidev.web.id`,
-		image: `/img/diskonin.png`,
-		name: `Diskonin`,
-		descKey: 'project_diskonin_desc',
-		dateCreated: new Date(2026, 10, 3, 0, 0, 0),
-		dateFinished: 'Sekarang',
-		type: 'public',
-		tags: ['.NET 10', 'C#', 'MAUI Hybrid Blazor', 'SQLite', 'Tailwind CSS', 'Python']
-	},
-	{
 		url: `https://sveltstart-ai.mainapidev.web.id`,
 		image: `/img/sveltestart-ai.png`,
 		name: `SveltStart AI`,
@@ -179,7 +169,7 @@ const initialProjects: ProjectData[] = [
 		dateCreated: new Date(2026, 11, 11, 0, 0, 0),
 		dateFinished: 'Sekarang',
 		type: 'public',
-		tags: ['.NET 10', 'C#', 'MAUI Hybrid Blazor', 'rclone', 'Windows', 'Velopack']
+		tags: ['.NET 10', 'C#', 'MAUI Blazor Hybrid', 'rclone', 'Windows', 'Velopack']
 	},
 	{
 		url: `https://kevinap29.github.io/haspra/`,

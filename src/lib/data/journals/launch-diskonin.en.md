@@ -1,8 +1,10 @@
 ---
-title: 'Launching Diskonin: Cross-Platform Deal Discovery with .NET 10 & MAUI Blazor Hybrid'
+title: 'Launching Diskonin: Cross-Platform Deal Discovery with .NET 10 & MAUI Blazor Hybrid (Archived)'
 ---
 
-Launched **Diskonin** (`https://diskonin.mainapidev.web.id`), a curated deal discovery and smart shopping utility platform built on **.NET 10 LTS**, **ASP.NET Core Blazor Server**, and **.NET MAUI Blazor Hybrid** (Android) sharing a single Razor Class Library (`Diskonin.Shared`).
+> **Status Update (December 2026):** The **Diskonin** production service (previously hosted at `diskonin.mainapidev.web.id`) has been discontinued and is no longer online. It has been removed from the active project showcase, while this journal entry remains archived as an engineering milestone record.
+
+Launched **Diskonin**, a curated deal discovery and smart shopping utility platform built on **.NET 10 LTS**, **ASP.NET Core Blazor Server**, and **.NET MAUI Blazor Hybrid** (Android) sharing a single Razor Class Library (`Diskonin.Shared`).
 
 Key architectural milestones include:
 

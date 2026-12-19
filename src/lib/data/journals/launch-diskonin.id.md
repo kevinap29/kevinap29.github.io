@@ -1,8 +1,10 @@
 ---
-title: 'Meluncurkan Diskonin: Platform Kurasi Promo Lintas Platform dengan .NET 10 & MAUI Blazor Hybrid'
+title: 'Meluncurkan Diskonin: Platform Kurasi Promo Lintas Platform dengan .NET 10 & MAUI Blazor Hybrid (Diarsipkan)'
 ---
 
-Meluncurkan **Diskonin** (`https://diskonin.mainapidev.web.id`), platform kurasi promo dan utilitas belanja cerdas berbasis **.NET 10 LTS**, **ASP.NET Core Blazor Server**, dan **.NET MAUI Blazor Hybrid** (Android) yang berbagi satu Razor Class Library (`Diskonin.Shared`).
+> **Update Status (Desember 2026):** Layanan produksi **Diskonin** (sebelumnya aktif di `diskonin.mainapidev.web.id`) sudah dihentikan dan tidak lagi beroperasi secara online. Proyek ini dihapus dari daftar proyek aktif, sementara catatan arsitekturnya tetap disimpan di jurnal ini sebagai arsip pembelajaran teknis.
+
+Meluncurkan **Diskonin**, platform kurasi promo dan utilitas belanja cerdas berbasis **.NET 10 LTS**, **ASP.NET Core Blazor Server**, dan **.NET MAUI Blazor Hybrid** (Android) yang berbagi satu Razor Class Library (`Diskonin.Shared`).
 
 Pencapaian arsitektur utama meliputi:
 

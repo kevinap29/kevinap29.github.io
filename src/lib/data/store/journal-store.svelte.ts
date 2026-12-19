@@ -191,7 +191,7 @@ const initialJournals: JournalData[] = [
 		date: new Date(2026, 10, 11, 0, 0, 0),
 		type: 'Launch',
 		repo: 'diskonin',
-		tags: ['.NET 10', 'MAUI Blazor', 'SQLite', 'Python']
+		tags: ['.NET 10', 'MAUI Blazor', 'SQLite', 'Python', 'Archived']
 	},
 	{
 		slug: 'launch-sievra',
