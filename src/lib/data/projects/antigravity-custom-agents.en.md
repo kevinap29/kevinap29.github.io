@@ -17,7 +17,7 @@ The `lead` agent operates as the single primary contact point with the user. It 
 Rather than overloading one agent with every responsibility, tasks are delegated to dedicated, single-purpose roles:
 
 - **`system-architect`**: Produces high-level system designs, ADRs (Architectural Decision Records), and bounded context definitions.
-- **`frontend-mobile-dev`**: Focuses solely on modern UI/UX stacks (SvelteKit 2, Svelte 5 Runes, Tailwind CSS v4, Bits UI, and .NET MAUI Hybrid Blazor).
+- **`frontend-mobile-dev`**: Focuses solely on modern UI/UX stacks (SvelteKit 2, Svelte 5 Runes, Tailwind CSS v4, Bits UI, and .NET MAUI Blazor Hybrid).
 - **`backend-dotnet-engineer`**: Handles backend services, CQRS mediators, Vertical Slice Architecture, and .NET Core / WebForms implementations.
 - **`database-engineer`**: Enforces strict DB-First paradigms, indexing, query optimization, and atomic transaction safety.
 - **`devops-infra-specialist`**: Manages Docker/Portainer stacks on memory-constrained Linux VPS, Harbor registry integration, and CI/CD pipelines.
@@ -36,7 +36,7 @@ The repository provides a complete, turnkey developer environment:
 ### Domain Skills
 
 - **`dotnet-webforms-patterns`**: Implementation and static verification patterns for legacy .NET Framework 4.x / ASP.NET WebForms applications.
-- **`frontend-mobile-patterns`**: Lifecycle, state management, and build best practices for SvelteKit and .NET MAUI Hybrid Blazor.
+- **`frontend-mobile-patterns`**: Lifecycle, state management, and build best practices for SvelteKit and .NET MAUI Blazor Hybrid.
 - **`portainer-harbor-deploy`**: Production-tested SOPs and Compose configurations optimized for resource-efficient VPS deployments.
 
 ### RTK Token Optimizer Plugin

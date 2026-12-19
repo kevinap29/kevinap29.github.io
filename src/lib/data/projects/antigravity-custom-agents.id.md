@@ -17,7 +17,7 @@ Agent `lead` bertindak sebagai titik kontak utama dengan pengguna. Lead menerapk
 Alih-alih membebankan seluruh tugas pada satu model AI, pengerjaan didelegasikan ke subagent spesifik:
 
 - **`system-architect`**: Merancang arsitektur sistem tingkat tinggi, ADR (Architectural Decision Records), dan batasan bounded context.
-- **`frontend-mobile-dev`**: Berfokus eksklusif pada antarmuka modern (SvelteKit 2, Svelte 5 Runes, Tailwind CSS v4, Bits UI, dan .NET MAUI Hybrid Blazor).
+- **`frontend-mobile-dev`**: Berfokus eksklusif pada antarmuka modern (SvelteKit 2, Svelte 5 Runes, Tailwind CSS v4, Bits UI, dan .NET MAUI Blazor Hybrid).
 - **`backend-dotnet-engineer`**: Menangani layanan backend, CQRS mediator, Vertical Slice Architecture, serta ekosistem .NET Core dan WebForms.
 - **`database-engineer`**: Menegakkan paradigma DB-First, strategi pengindeksan, optimasi kueri, dan transaksi mutasi atomik.
 - **`devops-infra-specialist`**: Mengelola stack Docker/Portainer di VPS Linux hemat RAM, registri privat Harbor, dan otomasi CI/CD.
@@ -36,7 +36,7 @@ Repositori ini menyediakan ekosistem pengembangan perangkat lunak siap pakai yan
 ### Skill Domain
 
 - **`dotnet-webforms-patterns`**: Pola implementasi dan verifikasi statis untuk pemeliharaan aplikasi warisan .NET Framework 4.x / ASP.NET WebForms.
-- **`frontend-mobile-patterns`**: Tata kelola lifecycle, state management modern, dan praktik build untuk SvelteKit serta .NET MAUI Hybrid Blazor.
+- **`frontend-mobile-patterns`**: Tata kelola lifecycle, state management modern, dan praktik build untuk SvelteKit serta .NET MAUI Blazor Hybrid.
 - **`portainer-harbor-deploy`**: SOP dan konfigurasi Docker Compose siap produksi yang dioptimalkan untuk VPS berspesifikasi hemat memori.
 
 ### Plugin Penghemat Token RTK
