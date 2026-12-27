@@ -1,0 +1,13 @@
+title = "kevinap29.github.io Gitleaks Config"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Exclude local gitignored caches, static build outputs, and Vercel CLI metadata from --no-git scans"
+paths = [
+  '''(^|[/\\])graphify-out[/\\]''',
+  '''(^|[/\\])\.svelte-kit[/\\]''',
+  '''(^|[/\\])build[/\\]''',
+  '''(^|[/\\])\.vercel[/\\]'''
+]

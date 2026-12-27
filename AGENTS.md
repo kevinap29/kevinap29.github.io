@@ -25,3 +25,5 @@
 - **Projects Markdown:** `src/lib/data/projects/<slug>.<lang>.md` (_Dilarang frontmatter YAML_)
 - **Journals Markdown:** `src/lib/data/journals/<slug>.<lang>.md` (_Wajib frontmatter YAML dengan title_)
 - **Translation Keys Parity:** Setiap penambahan key di `messages/en.json` wajib ada di `messages/id.json` agar `npm run test:unit` lolos.
+- **SEO, GEO & Sitemap:** Gunakan `src/lib/seo.ts` + `src/lib/components/SEO.svelte` di setiap route; pertahankan `/resume/` sebagai `noindex, follow` (dikecualikan dari `static/sitemap.xml`), jaga `!static/robots.txt` dan `!static/llms.txt` di `.gitignore`, dan pastikan `static/llms.txt` bebas nomor HP/PII.
+- **Release & Scanner Hygiene:** Sinkronkan `package.json`, `package-lock.json`, dan `CHANGELOG.md` sebelum tagging rilis; `.gitleaks.toml` hanya mengecualikan direktori cache/build gitignored (`graphify-out/`, `.svelte-kit/`, `build/`, `.vercel/`).
