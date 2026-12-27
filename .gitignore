@@ -12,6 +12,7 @@ vite.config.ts.timestamp-*
 *.log
 *.txt
 !static/robots.txt
+!static/llms.txt
 .vscode/
 !.vscode/extensions.json
 !.vscode/settings.json

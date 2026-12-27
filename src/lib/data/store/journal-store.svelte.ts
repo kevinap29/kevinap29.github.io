@@ -216,6 +216,14 @@ const initialJournals: JournalData[] = [
 		type: 'Launch',
 		repo: 'kevinap29/haspra',
 		tags: ['.NET 10', 'MCP', 'OAuth 2.1', 'Security', 'Open Source']
+	},
+	{
+		slug: 'vaultra',
+		titleKey: 'journal_vaultra_title',
+		date: new Date(2026, 11, 27, 0, 0, 0),
+		type: 'Launch',
+		repo: 'kevinap29/vaultra',
+		tags: ['.NET 10', 'MCP', 'SQLite FTS5', 'Qdrant', 'ONNX', 'Open Source']
 	}
 ];
 

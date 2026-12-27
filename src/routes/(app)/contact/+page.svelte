@@ -10,10 +10,21 @@
 	import { Mail, Phone, MapPin, Send, CheckCircle2, AlertCircle } from '@lucide/svelte';
 	import Reveal from '$lib/components/Reveal.svelte';
 	import PageHero from '$lib/components/PageHero.svelte';
+	import SEO from '$lib/components/SEO.svelte';
+	import { buildContactJsonLd } from '$lib/seo';
 	import { PUBLIC_WEB3FORMS_ACCESS_KEY } from '$env/static/public';
 
 	let { data } = $props();
-	const { email, phone, websiteName } = $derived(data);
+	const { email, phone, websiteName, imageLocation } = $derived(data);
+	const contactTitle = $derived(m.nav_contact({}, { locale: i18n.current }));
+	const contactDescription = $derived(m.contact_subtitle({}, { locale: i18n.current }));
+	const contactJsonLd = $derived(
+		buildContactJsonLd({
+			homeLabel: m.nav_home({}, { locale: i18n.current }),
+			title: contactTitle,
+			description: contactDescription
+		})
+	);
 
 	// Form State
 	let formState = $state({
@@ -110,10 +121,15 @@
 	}
 </script>
 
-<svelte:head>
-	<title>{m.nav_contact({}, { locale: i18n.current })} | {websiteName}</title>
-	<meta name="description" content={m.contact_subtitle({}, { locale: i18n.current })} />
-</svelte:head>
+<SEO
+	title={contactTitle}
+	description={contactDescription}
+	keywords="Kevin,Agustiansyah,Putra,contact,hire,fullstack,developer"
+	image={imageLocation}
+	imageAlt={websiteName}
+	jsonLd={contactJsonLd}
+	{websiteName}
+/>
 
 <div class="max-w-5xl mx-auto px-4 py-12 space-y-16">
 	<PageHero

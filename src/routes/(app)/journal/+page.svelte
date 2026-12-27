@@ -6,6 +6,7 @@
 	import PageHero from '$lib/components/PageHero.svelte';
 	import TimelineItem from '$lib/components/TimelineItem.svelte';
 	import { GitHub } from '$lib/components/icons';
+	import { buildJournalCollectionJsonLd } from '$lib/seo';
 	import type { JournalData } from '$lib/data/schema';
 
 	interface JournalEntry {
@@ -38,12 +39,24 @@
 		const translated = i18n.t(journal.titleKey);
 		return translated !== journal.titleKey ? translated : journal.slug;
 	}
+
+	const journalTitle = $derived(m.nav_journal({}, { locale: i18n.current }));
+	const journalDescription = $derived(m.journal_intro({}, { locale: i18n.current }));
+	const journalJsonLd = $derived(
+		buildJournalCollectionJsonLd({
+			homeLabel: m.nav_home({}, { locale: i18n.current }),
+			title: journalTitle,
+			description: journalDescription
+		})
+	);
 </script>
 
 <SEO
-	title={m.nav_journal({}, { locale: i18n.current })}
-	description={m.journal_intro({}, { locale: i18n.current })}
+	title={journalTitle}
+	description={journalDescription}
 	image={imageLocation}
+	imageAlt={websiteName}
+	jsonLd={journalJsonLd}
 	{websiteName}
 />
 

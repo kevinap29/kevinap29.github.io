@@ -1,0 +1,49 @@
+# Kevin Agustiansyah Putra (kevinap29)
+
+> Fullstack Developer specializing in .NET 10, C#, ASP.NET, MAUI Blazor Hybrid, SvelteKit, Svelte 5, TypeScript, SQL Server, SQLite, PostgreSQL, and local-first Model Context Protocol (MCP) developer tools.
+
+Kevin Agustiansyah Putra (`kevinap29`) builds enterprise ERP backends, cross-platform desktop apps, commercial SaaS boilerplates, and open-source AI agent infrastructure. This site hosts bilingual (Indonesian/English) engineering case studies, launch journals, and links to standalone documentation sites hosted under `kevinap29.github.io`.
+
+## Core Pages
+
+- [Home](https://kevinap29.github.io/): Overview, featured projects, and core technology stack.
+- [About](https://kevinap29.github.io/about/): Engineering background, AI-assisted SDLC workflow, and experience timeline.
+- [Projects](https://kevinap29.github.io/project/): Filterable catalog of 18 public open-source and enterprise software projects.
+- [Engineering Journal](https://kevinap29.github.io/journal/): Chronological launch notes, architecture decisions, and technical postmortems.
+- [Contact](https://kevinap29.github.io/contact/): Project inquiries and direct channels.
+
+## Flagship Open-Source Projects
+
+- [Vaultra MCP — Case Study](https://kevinap29.github.io/project/vaultra/): Pluggable, local-first .NET 10 AI agent memory vault (`v1.0.3`, Apache-2.0, 86/86 tests passing) supporting zero-dependency SQLite Hybrid Search (FTS5 + Vector RRF), Qdrant, and Obsidian Markdown vaults with 9 typed MCP tools (JSON Schema 2020-12 & `outputSchema`), `--stdio` + OAuth 2.1 Streamable HTTP, 15-rule SecretGuard, and an embedded Operator Dashboard.
+  - Docs & Live Demo: https://kevinap29.github.io/vaultra/
+  - GitHub: https://github.com/kevinap29/vaultra
+  - Official MCP Registry: `io.github.kevinap29/vaultra`
+  - Glama.ai: https://glama.ai/mcp/servers/kevinap29/vaultra
+- [Haspra — Case Study](https://kevinap29.github.io/project/haspra/): Open-source cross-OS local MCP daemon (`v1.1.2`, Apache-2.0, .NET 10) bridging cloud AI clients (Gemini Web via Remote MCP + OAuth 2.1) and local CLIs/IDEs to allowlisted workspaces with dual-port Kestrel isolation, 5 fail-closed security gates, built-in SDLC pack, and an embedded Svelte 5 Admin UI.
+  - Docs & Live Demo: https://kevinap29.github.io/haspra/
+  - GitHub: https://github.com/kevinap29/haspra
+- [Sievra — Case Study](https://kevinap29.github.io/project/sievra/): Open-source Windows file sync desktop app (`v1.0.7`, .NET 10 MAUI Blazor Hybrid) with an isolated `rclone rcd` sidecar, automatic `.gitignore` filtering, Windows DPAPI encryption, and Velopack delta updates.
+  - GitHub: https://github.com/kevinap29/sievra
+- [SveltStart AI — Case Study](https://kevinap29.github.io/project/sveltestart-ai/): Commercial SvelteKit 3 + Svelte 5 Runes AI SaaS boilerplate featuring Vercel AI SDK v7 streaming, Better Auth, PostgreSQL + Drizzle ORM, and Polar.sh billing.
+  - Live Demo: https://sveltstart-ai.mainapidev.web.id
+- [Antigravity Custom Agents — Case Study](https://kevinap29.github.io/project/antigravity-custom-agents/): Open-source 3-lane multi-agent SDLC workflow and deterministic guardrail suite (`v2.5.1`).
+  - GitHub: https://github.com/kevinap29/antigravity-custom-agents
+
+## Selected Case Studies
+
+- [Top Hashtags App](https://kevinap29.github.io/project/top-hashtags-app/): Android app built with .NET MAUI Blazor Hybrid and MudBlazor.
+- [@mainapidev](https://kevinap29.github.io/project/mainapidev/): Developer brand & API portfolio hub (https://mainapidev.web.id).
+- [Sistem ERP PT. Ciptapapan Dinamika](https://kevinap29.github.io/project/sistem-erp-pt-ciptapapan-dinamika/): Enterprise .NET & SQL Server ERP system.
+- [Microservices PT. Ciptapapan Dinamika](https://kevinap29.github.io/project/microservices-pt-ciptapapan-dinamika/): Event-driven .NET & RabbitMQ microservices architecture.
+- [Hangfire Cron Jobs PT. Ciptapapan Dinamika](https://kevinap29.github.io/project/hangfire-cron-jobs-pt-ciptapapan-dinamika/): Reliable .NET background job scheduling.
+- [Web Portofolio](https://kevinap29.github.io/project/web-portofolio/): Static SvelteKit 2 + Svelte 5 + Tailwind CSS v4 + Paraglide JS portfolio architecture.
+
+## Discovery & Profiles
+
+- Main Sitemap: https://kevinap29.github.io/sitemap.xml
+- Haspra Sitemap: https://kevinap29.github.io/haspra/sitemap.xml
+- Vaultra Sitemap: https://kevinap29.github.io/vaultra/sitemap.xml
+- Robots Policy: https://kevinap29.github.io/robots.txt
+- GitHub: https://github.com/kevinap29
+- LinkedIn: https://www.linkedin.com/in/kevin-agustiansyah-9206041a3/
+- Website: https://mainapidev.web.id

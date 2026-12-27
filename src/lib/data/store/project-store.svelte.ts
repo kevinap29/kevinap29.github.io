@@ -180,6 +180,17 @@ const initialProjects: ProjectData[] = [
 		dateFinished: 'Sekarang',
 		type: 'public',
 		tags: ['.NET 10', 'C#', 'MCP', 'OAuth 2.1', 'SQLite', 'SvelteKit']
+	},
+	{
+		url: `https://kevinap29.github.io/vaultra/`,
+		image: `/img/vaultra.png`,
+		name: `Vaultra MCP`,
+		slug: 'vaultra',
+		descKey: 'project_vaultra_desc',
+		dateCreated: new Date(2026, 11, 25, 0, 0, 0),
+		dateFinished: 'Sekarang',
+		type: 'public',
+		tags: ['.NET 10', 'C#', 'MCP', 'SQLite', 'Qdrant', 'Obsidian', 'ONNX', 'OAuth 2.1', 'SvelteKit']
 	}
 ];
 
@@ -197,9 +208,9 @@ export const projectsData = {
 
 const featuredProjectSlugs = [
 	'haspra',
+	'vaultra',
 	'sveltestart-ai',
 	'sievra',
-	'mainapidev',
 	'top-hashtags-app',
 	'web-portofolio'
 ] as const;

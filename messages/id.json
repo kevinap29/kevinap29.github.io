@@ -178,5 +178,7 @@
 	"journal_sievra_title": "Merilis Sievra v1.0: Sync Manager Windows dengan .NET 10, rclone Sidecar, dan Filter .gitignore",
 	"project_haspra_desc": "Daemon MCP lokal lintas OS open-source berbasis .NET 10 yang menghubungkan klien AI cloud (Gemini Web lewat Remote MCP + OAuth 2.1) maupun CLI/IDE lokal ke workspace yang diizinkan dengan isolasi dual-port Kestrel, 5 gerbang keamanan fail-closed, Admin UI tertanam, dan log audit SQLite WAL.",
 	"journal_haspra_title": "Merilis Haspra v1.0: Daemon MCP Lintas OS Open-Source dengan Isolasi Dual-Port dan 5 Gerbang Keamanan",
-	"journal_director_agents_title": "Merakit Pipeline Multi-Agent Video 3D dengan Svelte 5, Threlte v8, Whisper, dan FFmpeg"
+	"journal_director_agents_title": "Merakit Pipeline Multi-Agent Video 3D dengan Svelte 5, Threlte v8, Whisper, dan FFmpeg",
+	"project_vaultra_desc": "Brankas memori agen AI lokal-pertama dan pluggable berbasis .NET 10 dengan SQLite Hybrid Search (FTS5 + Vector RRF) tanpa dependensi eksternal, Qdrant, dan vault Markdown Obsidian, dilengkapi 9 MCP tools bertipe ketat, transport ganda --stdio & OAuth 2.1 Streamable HTTP, 15 aturan SecretGuard, serta Operator Dashboard tertanam.",
+	"journal_vaultra_title": "Merilis Vaultra MCP v1.0.3: Brankas Memori Agen AI Pluggable untuk SQLite, Qdrant, dan Obsidian"
 }
