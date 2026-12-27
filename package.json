@@ -1,6 +1,6 @@
 {
 	"name": "kevinap29.github.io",
-	"version": "0.0.1",
+	"version": "2.4.0",
 	"private": true,
 	"scripts": {
 		"paraglide:compile": "paraglide-js compile --project ./project.inlang --outdir ./src/lib/paraglide",

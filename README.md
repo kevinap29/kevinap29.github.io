@@ -26,17 +26,20 @@ Website portofolio pribadi berbasis **SvelteKit 2** dan **Svelte 5 Runes** yang 
 .
 ├── .docs/specs/                  # Dokumen PRD fitur (i18n, case studies, filter, scroll-to-top)
 ├── .github/workflows/            # CI Quality Gate (ci.yml) & GitHub Pages Deploy (deploy.yml)
+├── .gitleaks.toml                # Konfigurasi Gitleaks (mengecualikan cache/build lokal dari --no-git)
+├── CHANGELOG.md                  # Riwayat rilis SemVer (Keep a Changelog 1.1.0)
 ├── messages/                     # Kamus terjemahan sumber (en.json, id.json)
 ├── project.inlang/               # Konfigurasi Inlang Paraglide
 ├── scripts/                      # Utilitas CLI: generate-sitemap.js & generate-pdfs-from-sitemap.js
-├── static/                       # Aset statis: img/, icon/, robots.txt, sitemap.xml, PDF CV
+├── static/                       # Aset statis: img/, icon/, robots.txt, llms.txt, sitemap.xml, PDF CV
 ├── tests/                        # E2E tests Playwright (test.ts, scroll-to-top.test.ts)
 └── src/
     ├── app.css                   # Konfigurasi Tailwind v4, theme tokens (oklch), @media print, .prose
     ├── app.html                  # Template HTML root
-    ├── index.test.ts             # Unit test Vitest (integritas file proyek & sanitasi DOMPurify)
+    ├── index.test.ts             # Unit test Vitest (proyek, DOMPurify, i18n parity, & SEO/GEO invariants)
     ├── lib/
     │   ├── i18n.svelte.ts        # State manager i18n berbasis Svelte 5 $state & localStorage
+    │   ├── seo.ts                # Helper canonical URL, serializer JSON-LD aman-XSS, & builder schema.org
     │   ├── utils.ts              # Helper cn(), generateSlug(), dan tipe utilitas UI
     │   ├── components/           # Komponen aplikasi (SEO, SideBar, PageHeader, ProjectFilter, Reveal, dll.)
     │   │   ├── icons/            # Ikon SVG kustom (GitHub, LinkedIn)
@@ -45,7 +48,7 @@ Website portofolio pribadi berbasis **SvelteKit 2** dan **Svelte 5 Runes** yang 
     │   │   ├── schema.ts         # Skema Zod: ProjectDataSchema & JournalDataSchema
     │   │   ├── store/            # Store statis: project-store.svelte.ts, journal-store.svelte.ts, skills-store.svelte.ts
     │   │   ├── projects/         # Konten studi kasus Markdown: [slug].{en,id}.md (36 file)
-    │   │   └── journals/         # Konten timeline jurnal Markdown: [slug].{en,id}.md (54 file)
+    │   │   └── journals/         # Konten timeline jurnal Markdown: [slug].{en,id}.md (56 file)
     │   └── paraglide/            # Hasil kompilasi otomatis Paraglide-JS
     └── routes/
         ├── +layout.server.ts     # Prerender = true, trailingSlash = 'always', data profil global
@@ -56,10 +59,10 @@ Website portofolio pribadi berbasis **SvelteKit 2** dan **Svelte 5 Runes** yang 
             ├── +page.svelte      # Home: Hero CTA, 6 Featured Projects, Bento Grid Tech & Tools
             ├── about/            # Halaman cerita perjalanan & kolaborasi AI
             ├── contact/          # Halaman kontak & form Web3Forms dengan anti-bot client-side
-            ├── journal/          # Timeline kronologis 27 aktivitas/milestone developer
+            ├── journal/          # Timeline kronologis 28 aktivitas/milestone developer
             ├── project/          # Direktori 18 proyek dengan search, tag filter, & visibility filter
             ├── project/[slug]/   # Halaman detail studi kasus proyek (Markdown SSG)
-            └── resume/           # Halaman CV format A4 print-ready
+            └── resume/           # Halaman CV format A4 print-ready (noindex, follow)
 ```
 
 ---
@@ -86,13 +89,18 @@ Website portofolio pribadi berbasis **SvelteKit 2** dan **Svelte 5 Runes** yang 
 
 ### 4. Developer Journal (Timeline)
 
-- [src/lib/data/store/journal-store.svelte.ts](src/lib/data/store/journal-store.svelte.ts) berisi 27 entri dengan tipe (`Launch`, `Milestone`, `Learning`, `Refactor`, `Case Study`), tanggal, repo, dan tag.
+- [src/lib/data/store/journal-store.svelte.ts](src/lib/data/store/journal-store.svelte.ts) berisi 28 entri dengan tipe (`Launch`, `Milestone`, `Learning`, `Refactor`, `Case Study`), tanggal, repo, dan tag.
 - [src/routes/(app)/journal/+page.server.ts](<src/routes/(app)/journal/+page.server.ts>) membaca `/src/lib/data/journals/*.md`, memisahkan frontmatter via `gray-matter`, mengonversi konten via `marked`, lalu menyaring HTML lewat `DOMPurify.sanitize()`.
 
 ### 5. Resume Print-Ready & Contact Form
 
-- **Resume:** [src/routes/(app)/resume/+page.svelte](<src/routes/(app)/resume/+page.svelte>) menyusun layout CV 2 kolom berukuran A4 (`max-w-[21cm]`) dengan CSS `@media print` khusus yang menyembunyikan elemen `.no-print` dan mereset animasi `Reveal` agar tetap tercetak.
+- **Resume:** [src/routes/(app)/resume/+page.svelte](<src/routes/(app)/resume/+page.svelte>) menyusun layout CV 2 kolom web / 1 kolom ATS-friendly pada `@media print` berukuran A4 (`max-w-[21cm]`), ditandai `noindex, follow`, dan dikecualikan dari `static/sitemap.xml` untuk melindungi PII kontak.
 - **Contact Form:** [src/routes/(app)/contact/+page.svelte](<src/routes/(app)/contact/+page.svelte>) mengirim payload langsung dari client ke `https://api.web3forms.com/submit` dengan proteksi anti-spam client-side (honeypot `botcheck`, jeda minimal 2 detik setelah render, cooldown 30 detik antar-kirim, serta batas panjang nama 100 karakter & pesan 2000 karakter).
+
+### 6. Technical SEO, GEO & AI Discovery
+
+- **Structured Data & Meta Terpusat:** [src/lib/seo.ts](src/lib/seo.ts) dan [src/lib/components/SEO.svelte](src/lib/components/SEO.svelte) memancarkan canonical trailing-slash, direktif `robots`, Open Graph (`og:site_name`, `og:locale`, `og:image:alt`), Twitter Cards, serta JSON-LD aman-XSS (`ProfilePage`, `Person`, `WebSite`, `CollectionPage`/`ItemList`, `SoftwareSourceCode`/`SoftwareApplication`, `Blog`, `ContactPage`, `BreadcrumbList`).
+- **Sitemaps & `llms.txt`:** [static/robots.txt](static/robots.txt) mendeklarasikan 3 sitemap GitHub Pages (`/sitemap.xml`, `/haspra/sitemap.xml`, `/vaultra/sitemap.xml`), [scripts/generate-sitemap.js](scripts/generate-sitemap.js) menambahkan `<lastmod>` dan mengecualikan `/resume/`, serta [static/llms.txt](static/llms.txt) menyediakan ringkasan Markdown terstruktur (`llmstxt.org` v2.1, tanpa nomor HP/PII). Kedua file `.txt` dipertahankan lewat pengecualian `!static/robots.txt` dan `!static/llms.txt` pada `.gitignore`.
 
 ---
 
@@ -129,18 +137,18 @@ Website portofolio pribadi berbasis **SvelteKit 2** dan **Svelte 5 Runes** yang 
 
 ## Scripts Tersedia
 
-| Script                     | Perintah                                                              | Keterangan                                                                                                                |
-| :------------------------- | :-------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------ |
-| `npm run dev`              | `npm run paraglide:compile && vite dev --host`                        | Menjalankan dev server lokal setelah kompilasi i18n.                                                                      |
-| `npm run build`            | `npm run paraglide:compile && npm run generate:sitemap && vite build` | Kompilasi i18n, generate `static/sitemap.xml` (termasuk slug proyek), dan build statis ke `build/`.                       |
-| `npm run preview`          | `vite preview --host`                                                 | Preview hasil build statis (gunakan `npm run preview:open` untuk membuka browser otomatis).                               |
-| `npm run check`            | `svelte-kit sync && svelte-check --tsconfig ./tsconfig.json`          | Type-check TypeScript & Svelte.                                                                                           |
-| `npm run lint`             | `prettier --check . && eslint .`                                      | Cek formatting & linting.                                                                                                 |
-| `npm run format`           | `prettier --write .`                                                  | Memformat kode dengan Prettier.                                                                                           |
-| `npm run test:unit`        | `vitest run`                                                          | Menjalankan Vitest unit tests pada `src/`.                                                                                |
-| `npm run test:integration` | `playwright test`                                                     | Menjalankan E2E tests di folder `tests/` (menjalankan `build && preview` pada port `4173`).                               |
-| `npm run generate:sitemap` | `node scripts/generate-sitemap.js`                                    | Generate `static/sitemap.xml` dari rute statis `src/routes` dan slug proyek `src/lib/data/projects/*.en.md`.              |
-| `npm run generate:pdf`     | `node scripts/generate-pdfs-from-sitemap.js`                          | Generate `static/portofolio_kevin_agustiansyah.pdf` via Puppeteer (otomatis menjalankan `vite preview` pada port `4173`). |
+| Script                     | Perintah                                                              | Keterangan                                                                                                                                                                 |
+| :------------------------- | :-------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run dev`              | `npm run paraglide:compile && vite dev --host`                        | Menjalankan dev server lokal setelah kompilasi i18n.                                                                                                                       |
+| `npm run build`            | `npm run paraglide:compile && npm run generate:sitemap && vite build` | Kompilasi i18n, generate `static/sitemap.xml` (termasuk slug proyek), dan build statis ke `build/`.                                                                        |
+| `npm run preview`          | `vite preview --host`                                                 | Preview hasil build statis (gunakan `npm run preview:open` untuk membuka browser otomatis).                                                                                |
+| `npm run check`            | `svelte-kit sync && svelte-check --tsconfig ./tsconfig.json`          | Type-check TypeScript & Svelte.                                                                                                                                            |
+| `npm run lint`             | `prettier --check . && eslint .`                                      | Cek formatting & linting.                                                                                                                                                  |
+| `npm run format`           | `prettier --write .`                                                  | Memformat kode dengan Prettier.                                                                                                                                            |
+| `npm run test:unit`        | `vitest run`                                                          | Menjalankan Vitest unit tests pada `src/`.                                                                                                                                 |
+| `npm run test:integration` | `playwright test`                                                     | Menjalankan E2E tests di folder `tests/` (menjalankan `build && preview` pada port `4173`).                                                                                |
+| `npm run generate:sitemap` | `node scripts/generate-sitemap.js`                                    | Generate `static/sitemap.xml` (dengan `<lastmod>`, tanpa rute `noindex` seperti `/resume/`) dari rute statis `src/routes` dan slug proyek `src/lib/data/projects/*.en.md`. |
+| `npm run generate:pdf`     | `node scripts/generate-pdfs-from-sitemap.js`                          | Generate `static/portofolio_kevin_agustiansyah.pdf` langsung dari rute `/resume/` via Puppeteer (otomatis menjalankan `vite preview` pada port `4173`).                    |
 
 ---
 
@@ -149,16 +157,17 @@ Website portofolio pribadi berbasis **SvelteKit 2** dan **Svelte 5 Runes** yang 
 - **CI Quality Gate** ([.github/workflows/ci.yml](.github/workflows/ci.yml)): berjalan pada `push` dan `pull_request` ke `main` — menyuntikkan `PUBLIC_WEB3FORMS_ACCESS_KEY` (dengan fallback placeholder `ci-placeholder-key`) untuk typegen `svelte-kit sync`, lalu menjalankan `paraglide:compile`, `check`, `lint`, dan `test:unit`.
 - **GitHub Pages Deploy** ([.github/workflows/deploy.yml](.github/workflows/deploy.yml)): berjalan pada `push` ke `main` — menyuntikkan `PUBLIC_WEB3FORMS_ACCESS_KEY` dari GitHub Secrets, menjalankan `npm run build`, dan mengunggah `build/` ke GitHub Pages.
 
-### Status Verifikasi Terakhir (2026-12-19)
+### Status Verifikasi Terakhir (2026-12-27 — `v2.4.0`)
 
 - `npm run check`: **PASS** (`svelte-check` — `0 errors, 0 warnings`)
 - `npm run lint`: **PASS** (`prettier --check .` + `eslint .` — 0 issues)
-- `npm run test:unit`: **PASS** (`vitest@5.1.1` — 1 file, `4 passed` di [src/index.test.ts](src/index.test.ts))
-- `npm run build`: **PASS** (`vite@8.3.8`, `generate:sitemap` 24 URL, `build/robots.txt`, dan `@sveltejs/adapter-static`)
+- `npm run test:unit`: **PASS** (`vitest@5.1.1` — 1 file, `7 passed` di [src/index.test.ts](src/index.test.ts))
+- `npm run test:integration`: **PASS** (`playwright` — `2 passed` di `tests/`)
+- `npm run build`: **PASS** (`vite@8.3.8`, `generate:sitemap` 23 URL dengan `<lastmod>`, `build/robots.txt`, `build/llms.txt`, dan `@sveltejs/adapter-static`)
 
 ---
 
 ## Status Audit Kode & Rencana Upgrade Framework
 
-- **Audit & Perbaikan Kode (P0–P3 + Upgrade Toolchain):** Seluruh item pada [.gemini/plans/2026-11-19-website-audit-fixes.md](.gemini/plans/2026-11-19-website-audit-fixes.md) telah diselesaikan (`npm audit --omit=dev` = `0 vulnerabilities`).
-- **Rencana Migrasi SvelteKit 3 & ESLint 10 (Backlog):** Panduan prasyarat dan tahapan upgrade dari `@sveltejs/kit@2.70.4` ke `@sveltejs/kit@^3.4.0` (menunggu dukungan peer dependency `@sveltejs/adapter-static` dan `bits-ui` / `runed`) terdokumentasi di [.gemini/plans/2026-11-20-sveltekit-v3-framework-upgrade.md](.gemini/plans/2026-11-20-sveltekit-v3-framework-upgrade.md).
+- **Audit & Perbaikan Kode (P0–P3 + Upgrade Toolchain):** Seluruh item pada audit awal telah diselesaikan (`npm audit --omit=dev` = `0 vulnerabilities`), dilengkapi `.gitleaks.toml` untuk pemindaian rahasia lokal.
+- **Rencana Migrasi SvelteKit 3 & ESLint 10 (Backlog):** Migrasi dari `@sveltejs/kit@2.70.4` ke `@sveltejs/kit@^3.x` tetap ditahan sebagai backlog terpisah menunggu dukungan peer dependency penuh pada ekosistem UI (`bits-ui` / `runed`).
