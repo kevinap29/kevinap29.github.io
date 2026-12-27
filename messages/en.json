@@ -178,5 +178,7 @@
 	"journal_sievra_title": "Shipping Sievra v1.0: A Windows Sync Manager Built on .NET 10, rclone Sidecar, and .gitignore Filters",
 	"project_haspra_desc": "Open-source cross-OS local MCP daemon built with .NET 10 that bridges cloud AI clients (Gemini Web via Remote MCP + OAuth 2.1) and local CLIs/IDEs to allowlisted workspaces using dual-port Kestrel isolation, 5 fail-closed security gates, an embedded Admin UI, and SQLite WAL audit logs.",
 	"journal_haspra_title": "Shipping Haspra v1.0: An Open-Source Cross-OS Local MCP Daemon with Dual-Port Isolation and 5 Security Gates",
-	"journal_director_agents_title": "Wiring a Multi-Agent 3D Video Pipeline with Svelte 5, Threlte v8, Whisper, and FFmpeg"
+	"journal_director_agents_title": "Wiring a Multi-Agent 3D Video Pipeline with Svelte 5, Threlte v8, Whisper, and FFmpeg",
+	"project_vaultra_desc": "Pluggable, local-first AI agent memory vault built with .NET 10 supporting zero-dependency SQLite Hybrid Search (FTS5 + Vector RRF), Qdrant, and Obsidian Markdown vaults, featuring 9 typed MCP tools, dual --stdio & OAuth 2.1 Streamable HTTP, 15-rule SecretGuard, and an embedded Operator Dashboard.",
+	"journal_vaultra_title": "Shipping Vaultra MCP v1.0.3: A Pluggable Local-First AI Agent Memory Vault for SQLite, Qdrant, and Obsidian"
 }

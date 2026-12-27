@@ -12,17 +12,34 @@
 	import { ArrowRight, BriefcaseBusiness } from '@lucide/svelte';
 	import { featuredProjects } from '$lib/data/store/project-store.svelte';
 	import { technologySkills, toolSkills } from '$lib/data/store/skills-store.svelte';
+	import { buildHomeJsonLd } from '$lib/seo';
 	import type { MessageFunction } from '$lib/types/messages';
 
 	let { data } = $props();
 	let websiteName = $derived(data.websiteName);
 	let imageLocation = $derived(data.imageLocation);
+	let jobTitle = $derived(data.jobTitle);
+	const allSkillTitles = [...technologySkills, ...toolSkills].map((s) => s.title);
+	const metaDescription = $derived(
+		m.meta_description({ name: websiteName }, { locale: i18n.current })
+	);
+	const homeJsonLd = $derived(
+		buildHomeJsonLd({
+			description: metaDescription,
+			image: imageLocation,
+			jobTitle,
+			knowsAbout: allSkillTitles
+		})
+	);
 </script>
 
 <SEO
-	description={m.meta_description({ name: websiteName }, { locale: i18n.current })}
-	keywords={`Kevin,Agustiansyah,Putra,${technologySkills.map((s) => s.title).join(',')},${toolSkills.map((s) => s.title).join(',')}`}
+	description={metaDescription}
+	keywords={`Kevin,Agustiansyah,Putra,${allSkillTitles.join(',')}`}
 	image={imageLocation}
+	imageAlt={websiteName}
+	type="profile"
+	jsonLd={homeJsonLd}
 	{websiteName}
 />
 

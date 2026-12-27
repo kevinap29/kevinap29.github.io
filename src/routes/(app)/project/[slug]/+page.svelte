@@ -11,6 +11,7 @@
 	import { projectsData } from '$lib/data/store/project-store.svelte';
 	import Reveal from '$lib/components/Reveal.svelte';
 	import SEO from '$lib/components/SEO.svelte';
+	import { buildProjectDetailJsonLd } from '$lib/seo';
 
 	let { data } = $props();
 	const project = $derived(data.project);
@@ -32,6 +33,15 @@
 		data.localizedData[i18n.current] || data.localizedData['en'] || { content: '' }
 	);
 	const content = $derived(currentData.content);
+	const projectDescription = $derived(i18n.t(project.descKey));
+	const projectJsonLd = $derived(
+		buildProjectDetailJsonLd({
+			homeLabel: m.nav_home({}, { locale: i18n.current }),
+			projectsLabel: m.nav_project({}, { locale: i18n.current }),
+			project,
+			description: projectDescription
+		})
+	);
 
 	const formatDate = (date: Date) =>
 		date.toLocaleDateString(i18n.current === 'id' ? 'id-ID' : 'en-US', {
@@ -42,8 +52,12 @@
 
 <SEO
 	title={`${project.name} | ${m.project_case_study_label({}, { locale: i18n.current })}`}
-	description={project.name}
+	description={projectDescription}
+	keywords={project.tags.join(', ')}
 	image={project.image}
+	imageAlt={project.name}
+	type="article"
+	jsonLd={projectJsonLd}
 />
 
 <div class="max-w-5xl mx-auto px-4 py-8 space-y-8">
@@ -155,6 +169,7 @@
 							<Button
 								href={project.url}
 								target="_blank"
+								rel="noopener noreferrer"
 								class="w-full font-black uppercase tracking-widest rounded-none h-12 shadow-lg hover:shadow-primary/20 transition-all"
 							>
 								<ExternalLink class="size-4 mr-2" />

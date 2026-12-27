@@ -6,18 +6,37 @@
 	import Reveal from '$lib/components/Reveal.svelte';
 	import SEO from '$lib/components/SEO.svelte';
 	import PageHero from '$lib/components/PageHero.svelte';
+	import { technologySkills, toolSkills } from '$lib/data/store/skills-store.svelte';
+	import { buildAboutJsonLd } from '$lib/seo';
 	import { Bot, BookOpen, GraduationCap, Briefcase } from '@lucide/svelte';
 
 	let { data } = $props();
 	let websiteName = $derived(data.websiteName);
 	let imageLocation = $derived(data.imageLocation);
+	let jobTitle = $derived(data.jobTitle);
+	const allSkillTitles = [...technologySkills, ...toolSkills].map((s) => s.title);
+	const aboutTitle = $derived(m.nav_about({}, { locale: i18n.current }));
+	const aboutDescription = $derived(m.about_intro({}, { locale: i18n.current }));
+	const aboutJsonLd = $derived(
+		buildAboutJsonLd({
+			homeLabel: m.nav_home({}, { locale: i18n.current }),
+			title: aboutTitle,
+			description: aboutDescription,
+			image: imageLocation,
+			jobTitle,
+			knowsAbout: allSkillTitles
+		})
+	);
 </script>
 
 <SEO
-	title={m.nav_about({}, { locale: i18n.current })}
-	description={m.about_intro({}, { locale: i18n.current })}
+	title={aboutTitle}
+	description={aboutDescription}
 	keywords="Kevin,Agustiansyah,Putra,Story,Experience,AI,Collaboration"
 	image={imageLocation}
+	imageAlt={websiteName}
+	type="profile"
+	jsonLd={aboutJsonLd}
 	{websiteName}
 />
 

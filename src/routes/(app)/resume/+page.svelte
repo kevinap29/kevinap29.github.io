@@ -7,6 +7,7 @@
 	import { FileDown, Mail, Phone } from '@lucide/svelte';
 	import { GitHub, LinkedIn } from '$lib/components/icons';
 	import Reveal from '$lib/components/Reveal.svelte';
+	import SEO from '$lib/components/SEO.svelte';
 
 	let { data } = $props();
 	let name = $derived(data.websiteName);
@@ -111,17 +112,13 @@
 	}
 </script>
 
-<svelte:head>
-	<title>{m.nav_resume({}, { locale: i18n.current })} | {websiteName}</title>
-	<meta name="description" content={m.resume_profile({}, { locale: i18n.current })} />
-	<meta name="keywords" content="Kevin,Agustiansyah,Putra,resume" />
-	<meta
-		property="og:title"
-		content={`${m.nav_resume({}, { locale: i18n.current })} | ${websiteName}`}
-	/>
-	<meta property="og:description" content={m.resume_profile({}, { locale: i18n.current })} />
-	<meta name="robots" content="noindex" />
-</svelte:head>
+<SEO
+	title={m.nav_resume({}, { locale: i18n.current })}
+	description={m.resume_profile({}, { locale: i18n.current })}
+	keywords="Kevin,Agustiansyah,Putra,resume"
+	noindex={true}
+	{websiteName}
+/>
 
 <div
 	class="max-w-[21cm] mx-auto bg-white text-black p-[0.6cm] sm:p-[0.8cm] shadow-2xl print:shadow-none print:px-[1.2cm] print:py-[1cm] print:max-w-none print:w-full print:h-auto flex flex-col font-sans overflow-hidden print:overflow-visible min-h-screen sm:min-h-0 print:min-h-0"

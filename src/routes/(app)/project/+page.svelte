@@ -17,6 +17,7 @@
 	import SEO from '$lib/components/SEO.svelte';
 	import Reveal from '$lib/components/Reveal.svelte';
 	import PageHero from '$lib/components/PageHero.svelte';
+	import { buildProjectsCollectionJsonLd } from '$lib/seo';
 	import { Search } from '@lucide/svelte';
 
 	let { data } = $props();
@@ -96,13 +97,26 @@
 			year: 'numeric',
 			month: 'long'
 		});
+
+	const projectsTitle = $derived(m.nav_project({}, { locale: i18n.current }));
+	const projectsDescription = $derived(m.project_intro({}, { locale: i18n.current }));
+	const projectsJsonLd = $derived(
+		buildProjectsCollectionJsonLd({
+			homeLabel: m.nav_home({}, { locale: i18n.current }),
+			title: projectsTitle,
+			description: projectsDescription,
+			projects: projectsData.all
+		})
+	);
 </script>
 
 <SEO
-	title={m.nav_project({}, { locale: i18n.current })}
-	description={m.project_intro({}, { locale: i18n.current })}
-	keywords="Kevin,Agustiansyah,Putra,project"
+	title={projectsTitle}
+	description={projectsDescription}
+	keywords="Kevin,Agustiansyah,Putra,project,MCP,.NET 10,SvelteKit,Open Source"
 	image={imageLocation}
+	imageAlt={websiteName}
+	jsonLd={projectsJsonLd}
 	{websiteName}
 />
 

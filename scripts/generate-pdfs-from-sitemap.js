@@ -2,13 +2,12 @@
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import puppeteer from 'puppeteer';
-import { XMLParser } from 'fast-xml-parser';
 import { PDFDocument } from 'pdf-lib';
 
 const FILE_NAME = 'portofolio_kevin_agustiansyah.pdf';
-const SITEMAP_PATH = './static/sitemap.xml';
 const PORT = Number(process.env.PDF_PORT || 4173);
 const BASE_URL = `http://localhost:${PORT}`;
+const RESUME_ROUTES = ['/resume/'];
 
 const isServerListening = async (url) => {
 	try {
@@ -28,17 +27,8 @@ const waitForServer = async (url, timeoutMs = 30000) => {
 	throw new Error(`Timed out waiting for preview server at ${url}`);
 };
 
-const getRoutesFromSitemap = async () => {
-	const xml = fs.readFileSync(SITEMAP_PATH, 'utf-8');
-	const parser = new XMLParser();
-	const parsed = parser.parse(xml);
-	// Filter to only include the resume for a professional single-page PDF
-	const urlArray = Array.isArray(parsed.urlset.url) ? parsed.urlset.url : [parsed.urlset.url];
-	const routes = urlArray
-		.map((u) => new URL(u.loc))
-		.filter((url) => url.pathname.includes('resume'));
-
-	return routes.map((url) => new URL(url.pathname, BASE_URL).toString());
+const getResumeTargetUrls = () => {
+	return RESUME_ROUTES.map((routePath) => new URL(routePath, BASE_URL).toString());
 };
 
 const generateCombinedPDF = async () => {
@@ -56,8 +46,8 @@ const generateCombinedPDF = async () => {
 
 	let browser = null;
 	try {
-		const routes = await getRoutesFromSitemap();
-		console.log('🧭 Routes from sitemap.xml:', routes);
+		const routes = getResumeTargetUrls();
+		console.log('🧭 Target resume routes:', routes);
 
 		browser = await puppeteer.launch();
 		const page = await browser.newPage();
