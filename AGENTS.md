@@ -27,3 +27,4 @@
 - **Translation Keys Parity:** Setiap penambahan key di `messages/en.json` wajib ada di `messages/id.json` agar `npm run test:unit` lolos.
 - **SEO, GEO & Sitemap:** Gunakan `src/lib/seo.ts` + `src/lib/components/SEO.svelte` di setiap route; pertahankan `/resume/` sebagai `noindex, follow` (dikecualikan dari `static/sitemap.xml`), jaga `!static/robots.txt` dan `!static/llms.txt` di `.gitignore`, dan pastikan `static/llms.txt` bebas nomor HP/PII.
 - **Release & Scanner Hygiene:** Sinkronkan `package.json`, `package-lock.json`, dan `CHANGELOG.md` sebelum tagging rilis; `.gitleaks.toml` hanya mengecualikan direktori cache/build gitignored (`graphify-out/`, `.svelte-kit/`, `build/`, `.vercel/`).
+- **Vaultra Memory (`repo_name`):** Selalu gunakan `kevinap29-github-portofolio` saat memanggil `memory_search`, `memory_list`, atau `memory_store`.
